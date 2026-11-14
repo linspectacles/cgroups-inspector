@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linspectacles-cgroups-inspector",
+  "name": "Cgroups Inspector",
+  "version": "0.0.8",
+  "author": "brunonlinespace",
+  "editor": "brunonlinespace",
+  "publisher": "brunonlinespace",
+  "organization_id": "linspectacles",
+  "organization_url": "https://github.com/linspectacles/",
+  "repository": "https://github.com/linspectacles/cgroups-inspector",
+  "order": 42,
+  "entrypoint": "cgroups_inspector/applet.py",
+  "factory": "create_applet",
+  "standalone": "standalone.py",
+  "description": "Read-only cgroup v2 hierarchy inspector for controller availability/delegation, limits, accounting, membership, events and per-cgroup pressure in the hierarchy visible to the current process.",
+  "platforms": [
+    "linux"
+  ],
+  "read_only": true
+}
