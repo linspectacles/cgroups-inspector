@@ -9,16 +9,16 @@ Current release: **0.0.8**
 Repository: <https://github.com/linspectacles/cgroups-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/cgroups-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/cgroups-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/cgroups-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/cgroups-inspector.png"
       alt="Cgroups Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Cgroups Inspector is
+## Overview
 
 Cgroups Inspector answers a focused question: **what resource-control hierarchy exists, which controllers apply, and what limits or current controller state constrain each cgroup?**
 
@@ -43,7 +43,7 @@ The main inventory is a tree rather than a flat list. Typical columns include cg
 
 The hierarchy scan is intentionally lightweight. Selecting a cgroup allows the applet to inspect the files that belong to that cgroup, including controller-specific state when present. Missing files are treated as kernel/interface availability differences rather than as fabricated zero values.
 
-## Data sources
+## Data sources and acquisition
 
 Primary discovery and context include:
 
@@ -57,13 +57,13 @@ Primary discovery and context include:
 
 The selected record’s Metadata Details also reports the cgroupfs/procfs sources actually consulted.
 
-## Interface and export
+## Interface
 
 Cgroups Inspector uses the common LinSpectacles inventory + Metadata Details layout. The upper controls provide Refresh and Options; a second row provides Search plus Controller and State filters.
 
 **Options** contains Appearance, Sources, Export and About. Export operates on already-acquired data and supports Plain Text, CSV, JSON and Markdown.
 
-## Read-only guarantees
+## Read-only and scope boundaries
 
 Cgroups Inspector does not create or remove cgroups, migrate tasks, write controller settings, change limits, freeze/kill cgroups, invoke systemd control operations, load eBPF, trace the kernel or perform background rate sampling.
 
@@ -87,6 +87,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - Linux with a visible cgroup v2 hierarchy for full inspection.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+From the parent directory of the extracted source folder, named `linspectacles_cgroups_inspector`:
 
 ```bash
 python3 -m venv .venv
@@ -116,13 +118,13 @@ The applet source is contained in:
 ```text
 linspectacles_cgroups_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── cgroups_inspector/
-    ├── applet.py
     ├── _support.py
+    ├── applet.py
     ├── cgroups_data.py
     └── icon.png
 ```
@@ -131,7 +133,7 @@ linspectacles_cgroups_inspector/
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. Cgroups Inspector saves column widths and visibility, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -147,6 +149,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/cgroups-inspector>
 - Issues: <https://github.com/linspectacles/cgroups-inspector/issues>
 
