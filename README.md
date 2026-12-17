@@ -4,7 +4,7 @@
 
 Cgroups Inspector is a read-only graphical inspector for the Linux cgroup v2 hierarchy visible to the current process. It focuses on hierarchy, controller delegation, limits, accounting, membership, events and pressure without becoming a cgroup-management tool.
 
-Current release: **0.0.8**
+Current release: **0.0.9**
 
 Repository: <https://github.com/linspectacles/cgroups-inspector>
 
@@ -123,6 +123,7 @@ linspectacles_cgroups_inspector/
 ├── README.md
 ├── standalone.py
 └── cgroups_inspector/
+    ├── __init__.py
     ├── _support.py
     ├── applet.py
     ├── cgroups_data.py

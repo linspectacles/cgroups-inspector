@@ -6,7 +6,7 @@
 
 APPLET_ID = 'linspectacles-cgroups-inspector'
 APPLET_NAME = 'Cgroups Inspector'
-APPLET_VERSION = '0.0.8'
+APPLET_VERSION = '0.0.9'
 APPLET_AUTHOR = 'brunonlinespace'
 
 from datetime import datetime
@@ -606,7 +606,7 @@ class CgroupsInspectorTab(QWidget):
         _append_property(self.info_text, 'Reason', snapshot.get('error') or 'Cgroup v2 hierarchy not available.')
         _append_property(self.info_text, 'Cgroup v1 Mounts Detected', len(snapshot.get('v1_mounts') or []))
         _append_property(self.info_text, 'Mount Namespace', snapshot.get('mount_namespace') or 'Not reported')
-        _append_heading(self.info_text, 'Boundary'); _append_lines(self.info_text, ['Cgroups Inspector 0.0.8 intentionally supports cgroup v2 only and does not merge cgroup v1 controller hierarchies.'])
+        _append_heading(self.info_text, 'Boundary'); _append_lines(self.info_text, ['Cgroups Inspector 0.0.9 intentionally supports cgroup v2 only and does not merge cgroup v1 controller hierarchies.'])
 
     def _file(self, details, name): return (details.get('files') or {}).get(name, {'state':'not-exposed','value':None,'error':''})
 
@@ -776,7 +776,7 @@ class CgroupsInspectorTab(QWidget):
         return list(details.get('context_refs') or [{'type': 'cgroup', 'path': record.get('path', '')}])
 
     def open_context_reference(self, reference):
-        """Best-effort Suite navigation hook. v0.0.8 consumes cgroup-path identity only."""
+        """Best-effort Suite navigation hook. v0.0.9 consumes cgroup-path identity only."""
         if not isinstance(reference, dict) or reference.get('type') != 'cgroup':
             return False
         path = str(reference.get('path') or '')
